@@ -3,7 +3,6 @@ import { SITE, LINKS } from "@consts";
 import { cn, isActiveLink } from "@lib/utils";
 const { pathname } = Astro.url;
 const subpath = pathname.match(/[^/]+/g);
-import Container from "@components/Container.astro";
 
 const iconButtonClass = cn(
   "size-9 rounded-full p-2 items-center justify-center",
@@ -18,8 +17,8 @@ const isSearchActive =
 ---
 
 <header id="header" class="fixed top-0 w-full h-16 z-50">
-  <Container size="md">
-    <div class="relative h-full w-full">
+  <div class="layout h-full">
+    <div class="wide relative h-full w-full">
       <div
         class="absolute left-0 top-1/2 -translate-y-1/2 flex gap-1 font-semibold"
       >
@@ -112,7 +111,7 @@ const isSearchActive =
         </button>
       </div>
     </div>
-  </Container>
+  </div>
 </header>
 
 <style>

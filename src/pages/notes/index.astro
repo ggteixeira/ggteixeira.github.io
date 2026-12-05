@@ -13,12 +13,12 @@ const posts = (await getCollection("notes"))
 
 <PageLayout title={NOTES.TITLE} description={NOTES.DESCRIPTION}>
   <TopLayout>
-    <div class="animate page-heading">
+    <div class="animate page-heading wide">
       {NOTES.TITLE}
     </div>
   </TopLayout>
   <BottomLayout>
-    <div class="animate">
+    <div class="animate wide">
       <Notes
         client:only="solid-js"
         data={posts}

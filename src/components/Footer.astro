@@ -1,14 +1,13 @@
 ---
-import { SITE, SOCIALS } from "@consts";
-import Container from "@components/Container.astro";
 import CopyrightDate from "@components/CopyrightDate.astro";
+import { SITE, SOCIALS } from "@consts";
 ---
 
 <footer class="relative bg-white dark:bg-black">
   <div class="animate">
     <section class="py-5">
-      <Container size="md">
-        <div class="flex items-center justify-center sm:justify-end">
+      <div class="layout">
+        <div class="wide flex items-center justify-center sm:justify-end">
           <button
             id="back-to-top"
             aria-label="Back to top of page"
@@ -44,45 +43,38 @@ import CopyrightDate from "@components/CopyrightDate.astro";
             </div>
           </button>
         </div>
-      </Container>
+      </div>
     </section>
 
     <section
       class="py-5 overflow-hidden whitespace-nowrap border-t border-black/10 dark:border-white/25"
     >
-      <Container size="md">
-        <div class="h-full grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div
-            class="order-2 sm:order-1 flex flex-col items-center justify-center sm:items-start"
-          >
-            <div class="legal">
-              <a
-                href="/legal/terms"
-                class="text-current hover:text-black dark:hover:text-white transition-colors duration-300 ease-in-out"
-              >
-                Terms
-              </a> |
-              <a
-                href="/legal/privacy"
-                class="text-current hover:text-black dark:hover:text-white transition-colors duration-300 ease-in-out"
-              >
-                {" "}
-                Privacy
-              </a>
-            </div>
+      <div class="layout">
+        <div class="wide h-full grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="order-2 sm:order-1 flex justify-start gap-2 items-center">
+            <a
+              href="/legal/privacy"
+              class="text-sm hover:text-black dark:hover:text-white transition-colors duration-300 ease-in-out"
+            >
+              Privacy
+            </a>
+
+            <span aria-hidden="true" class="text-sm opacity-50">|</span>
 
             <CopyrightDate />
           </div>
 
           <div class="order-1 sm:order-2 flex justify-center sm:justify-end">
-            <div class="flex flex-wrap gap-1 items-center justify-center">
+            <div
+              class="flex flex-wrap gap-1 items-center justify-center sm:-mr-2"
+            >
               {
                 SOCIALS.map((SOCIAL) => (
                   <a
                     href={SOCIAL.HREF}
                     target="_blank"
                     aria-label={`${SITE.TITLE} on ${SOCIAL.NAME}`}
-                    class="group size-10 rounded-full p-2 items-center justify-center hover:bg-black/5 dark:hover:bg-white/20  blend"
+                    class="group size-8 rounded-full p-2 items-center justify-center hover:bg-black/5 dark:hover:bg-white/20  blend"
                   >
                     <svg class="size-full fill-current group-hover:fill-black group-hover:dark:fill-white blend">
                       <use href={`/social.svg#${SOCIAL.ICON}`} />
@@ -93,7 +85,7 @@ import CopyrightDate from "@components/CopyrightDate.astro";
             </div>
           </div>
         </div>
-      </Container>
+      </div>
     </section>
   </div>
 </footer>

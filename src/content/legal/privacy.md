@@ -7,7 +7,9 @@ This Privacy Policy describes how guiteixeira.dev handles information when you v
 
 #### What data we collect
 
-None. This site does not collect, store, or process any personal data. There are no user accounts, contact forms, analytics services, or tracking scripts.
+I don't collect any personal data. There are no user accounts, contact forms, analytics services, or tracking scripts.
+
+The site is hosted on **GitHub Pages**. Like any web host, GitHub may log technical data such as your IP address when you visit, under its own privacy policy. I don't have access to these logs.
 
 #### Cookies
 

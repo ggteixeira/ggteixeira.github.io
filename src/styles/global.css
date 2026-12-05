@@ -7,6 +7,28 @@
   --scroll-margin-top: 6rem;
 }
 
+@layer components {
+  .layout {
+    --gutter: 1.25rem;
+    display: grid;
+    grid-template-columns:
+      [full-start] minmax(var(--gutter), 1fr)
+      [wide-start] minmax(0, 12rem)
+      [content-start] min(100%, 45.5rem) [content-end]
+      minmax(0, 12rem) [wide-end]
+      minmax(var(--gutter), 1fr) [full-end];
+  }
+  .layout > * {
+    grid-column: content;
+  }
+  .layout > .wide {
+    grid-column: wide;
+  }
+  .layout > .full {
+    grid-column: full;
+  }
+}
+
 @layer base {
   @font-face {
     font-family: "Atkinson";
