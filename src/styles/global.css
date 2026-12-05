@@ -14,7 +14,7 @@
     grid-template-columns:
       [full-start] minmax(var(--gutter), 1fr)
       [wide-start] minmax(0, 12rem)
-      [content-start] min(100%, 45.5rem) [content-end]
+      [content-start] min(100% - 2 * var(--gutter), 45.5rem) [content-end]
       minmax(0, 12rem) [wide-end]
       minmax(var(--gutter), 1fr) [full-end];
   }
