@@ -36,7 +36,7 @@ const subpath = pathname.match(/[^/]+/g);
       href="/search"
       aria-label={`Search garden posts and projects on ${SITE.TITLE}`}
       class={cn(
-        "size-9 rounded-full p-2 items-center justify-center bg-transparent hover:bg-surface stroke-current hover:stroke-ink-strong border border-line/30 transition-colors duration-300 ease-in-out",
+        "size-9 rounded-full p-2 items-center justify-center bg-transparent hover:bg-surface stroke-current hover:stroke-ink-strong border border-subtle transition-colors duration-300 ease-in-out",
         pathname === "/search" || "/" + subpath?.[0] === "search"
           ? "pointer-events-none bg-ink-strong text-paper"
           : "",
@@ -51,7 +51,7 @@ const subpath = pathname.match(/[^/]+/g);
       href="/rss.xml"
       target="_blank"
       aria-label={`Rss feed for ${SITE.TITLE}`}
-      class="size-9 rounded-full p-2 items-center justify-center bg-transparent hover:bg-surface stroke-current hover:stroke-ink-strong border border-line/30 transition-colors duration-300 ease-in-out"
+      class="size-9 rounded-full p-2 items-center justify-center bg-transparent hover:bg-surface stroke-current hover:stroke-ink-strong border border-subtle transition-colors duration-300 ease-in-out"
     >
       <svg class="size-full">
         <use href="/ui.svg#rss"></use>
@@ -61,7 +61,7 @@ const subpath = pathname.match(/[^/]+/g);
     <button
       id="drawer-theme-button"
       aria-label={`Toggle light and dark theme`}
-      class="size-9 rounded-full p-2 items-center justify-center bg-transparent hover:bg-surface stroke-current hover:stroke-ink-strong border border-line/30 transition-colors duration-300 ease-in-out"
+      class="size-9 rounded-full p-2 items-center justify-center bg-transparent hover:bg-surface stroke-current hover:stroke-ink-strong border border-subtle transition-colors duration-300 ease-in-out"
     >
       <svg class="block dark:hidden size-full">
         <use href="/ui.svg#sun"></use>

@@ -17,7 +17,7 @@ const VIEW_STORAGE_KEY = "posts-view";
 const toggleButtonClass = cn(
   "size-8 rounded-full p-1.5 flex items-center justify-center",
   "stroke-current hover:stroke-ink-strong",
-  "border border-line/30",
+  "border border-subtle",
   "transition-colors duration-300 ease-in-out",
 );
 

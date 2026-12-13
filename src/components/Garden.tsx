@@ -51,7 +51,7 @@ export default function Garden(props: Props) {
                         "whitespace-nowrap overflow-hidden overflow-ellipsis",
                         "flex gap-2 items-center",
                         "bg-surface",
-                        "hover:bg-surface",
+                        "hover:bg-surface-strong",
                         "transition-colors duration-300 ease-in-out",
                         filter().has(tag) && "text-ink-strong",
                       )}
@@ -94,7 +94,7 @@ export default function Garden(props: Props) {
                           "whitespace-nowrap overflow-hidden overflow-ellipsis",
                           "flex gap-2 items-center",
                           "bg-surface",
-                          "hover:bg-surface",
+                          "hover:bg-surface-strong",
                           "transition-colors duration-300 ease-in-out",
                           filter().has(tag) && "text-ink-strong",
                         )}

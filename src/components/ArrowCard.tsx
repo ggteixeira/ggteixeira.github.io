@@ -69,12 +69,12 @@ export default function ArrowCard(props: Props) {
   return (
     <a
       href={`/${props.entry.collection}/${props.entry.id}`}
-      class="group p-4 gap-3 flex items-center border rounded-lg hover:bg-surface border-line/40 transition-colors duration-300 ease-in-out h-full"
+      class="group p-4 gap-3 flex items-center border rounded-lg hover:bg-surface transition-colors duration-300 ease-in-out h-full"
     >
       <div class="w-full group-hover:text-ink-strong blend">
         <div class="flex flex-wrap items-center gap-2">
           {props.pill && (
-            <div class="text-sm capitalize px-2 py-0.5 rounded-full border border-line/40">
+            <div class="text-sm capitalize px-2 py-0.5 rounded-full border">
               {props.entry.collection === "garden"
                 ? "post"
                 : props.entry.collection === "notes"

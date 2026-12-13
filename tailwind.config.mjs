@@ -14,7 +14,10 @@ export default {
       inherit: "inherit",
       // Solarized; values switch per theme via CSS variables in global.css
       paper: "rgb(var(--paper) / <alpha-value>)",
-      surface: "rgb(var(--surface) / <alpha-value>)",
+      surface: {
+        DEFAULT: "rgb(var(--surface) / <alpha-value>)",
+        strong: "rgb(var(--surface-strong) / <alpha-value>)",
+      },
       line: "rgb(var(--line) / <alpha-value>)",
       ink: {
         DEFAULT: "rgb(var(--ink) / <alpha-value>)",
@@ -33,6 +36,13 @@ export default {
         critical: "#ef4444",
       },
     },
+    // Solid border tokens; plain `border` uses DEFAULT via preflight
+    borderColor: ({ theme }) => ({
+      ...theme("colors"),
+      DEFAULT: "rgb(var(--border) / <alpha-value>)",
+      subtle: "rgb(var(--border-subtle) / <alpha-value>)",
+      strong: "rgb(var(--border-strong) / <alpha-value>)",
+    }),
     extend: {
       fontFamily: {
         sans: ["Atkinson", ...defaultTheme.fontFamily.sans],

@@ -38,7 +38,7 @@ const next = items[(index + 1) % items.length];
   <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
     <a
       href={`/${prev.collection}/${prev.id}`}
-      class="group p-4 gap-3 flex items-center border rounded-lg hover:bg-surface border-line/40 blend"
+      class="group p-4 gap-3 flex items-center border rounded-lg hover:bg-surface blend"
     >
       <div class="order-2 w-full h-full group-hover:text-ink-strong blend">
         <div class="flex flex-wrap gap-2">
@@ -74,7 +74,7 @@ const next = items[(index + 1) % items.length];
     </a>
     <a
       href={`/${next.collection}/${next.id}`}
-      class="group p-4 gap-3 flex items-center border rounded-lg hover:bg-surface border-line/40 transition-colors duration-300 ease-in-out"
+      class="group p-4 gap-3 flex items-center border rounded-lg hover:bg-surface transition-colors duration-300 ease-in-out"
     >
       <div class="w-full h-full text-right group-hover:text-ink-strong blend">
         <div class="text-sm uppercase">Next</div>
