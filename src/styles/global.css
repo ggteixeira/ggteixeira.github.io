@@ -172,5 +172,5 @@ article img {
 }
 
 .copy-svg {
-  @apply w-full aspect-square text-white opacity-70 hover:opacity-90;
+  @apply w-full aspect-square text-code-fg opacity-70 hover:opacity-90;
 }

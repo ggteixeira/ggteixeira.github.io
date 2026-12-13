@@ -3,17 +3,17 @@ import { createSignal, onMount, Show } from "solid-js";
 type Indicator = "none" | "minor" | "major" | "critical";
 
 const dotClass: Record<Indicator, string> = {
-  none: "bg-green-500",
-  minor: "bg-yellow-400",
-  major: "bg-orange-500",
-  critical: "bg-red-500",
+  none: "bg-status-ok",
+  minor: "bg-status-minor",
+  major: "bg-status-major",
+  critical: "bg-status-critical",
 };
 
 const pingClass: Record<Indicator, string> = {
-  none: "bg-green-300",
-  minor: "bg-yellow-300",
-  major: "bg-orange-400",
-  critical: "bg-red-400",
+  none: "bg-status-ok/60",
+  minor: "bg-status-minor/60",
+  major: "bg-status-major/60",
+  critical: "bg-status-critical/60",
 };
 
 const label: Record<Indicator, string> = {

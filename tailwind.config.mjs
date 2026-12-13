@@ -6,20 +6,34 @@ export default {
   darkMode: ["class"],
   content: ["./src/**/*.{astro,html,js,jsx,md,mdx,svelte,ts,tsx,vue}"],
   theme: {
-    extend: {
-      colors: {
-        // Solarized; values switch per theme via CSS variables in global.css
-        paper: "rgb(var(--paper) / <alpha-value>)",
-        surface: "rgb(var(--surface) / <alpha-value>)",
-        line: "rgb(var(--line) / <alpha-value>)",
-        ink: {
-          DEFAULT: "rgb(var(--ink) / <alpha-value>)",
-          strong: "rgb(var(--ink-strong) / <alpha-value>)",
-        },
-        muted: "rgb(var(--muted) / <alpha-value>)",
-        link: "rgb(var(--link) / <alpha-value>)",
-        accent: "rgb(var(--accent) / <alpha-value>)",
+    // The ONLY colours available. Tailwind's default palette is replaced on
+    // purpose: change the theme in src/styles/global.css (CSS variables).
+    colors: {
+      transparent: "transparent",
+      current: "currentColor",
+      inherit: "inherit",
+      // Solarized; values switch per theme via CSS variables in global.css
+      paper: "rgb(var(--paper) / <alpha-value>)",
+      surface: "rgb(var(--surface) / <alpha-value>)",
+      line: "rgb(var(--line) / <alpha-value>)",
+      ink: {
+        DEFAULT: "rgb(var(--ink) / <alpha-value>)",
+        strong: "rgb(var(--ink-strong) / <alpha-value>)",
       },
+      muted: "rgb(var(--muted) / <alpha-value>)",
+      link: "rgb(var(--link) / <alpha-value>)",
+      accent: "rgb(var(--accent) / <alpha-value>)",
+      // Code blocks are dark in both themes
+      "code-fg": "#ffffff",
+      // GitHub status indicator
+      status: {
+        ok: "#22c55e",
+        minor: "#facc15",
+        major: "#f97316",
+        critical: "#ef4444",
+      },
+    },
+    extend: {
       fontFamily: {
         sans: ["Atkinson", ...defaultTheme.fontFamily.sans],
       },
@@ -55,45 +69,6 @@ export default {
           },
         },
       }),
-      rotate: {
-        45: "45deg",
-        135: "135deg",
-        225: "225deg",
-        315: "315deg",
-      },
-      animation: {
-        twinkle: "twinkle 2s ease-in-out forwards",
-        meteor: "meteor 3s ease-in-out forwards",
-      },
-      keyframes: {
-        twinkle: {
-          "0%": {
-            opacity: 0,
-            transform: "rotate(0deg)",
-          },
-          "50%": {
-            opacity: 1,
-            transform: "rotate(180deg)",
-          },
-          "100%": {
-            opacity: 0,
-            transform: "rotate(360deg)",
-          },
-        },
-        meteor: {
-          "0%": {
-            opacity: 0,
-            transform: "translateY(200%)",
-          },
-          "50%": {
-            opacity: 1,
-          },
-          "100%": {
-            opacity: 0,
-            transform: "translateY(0)",
-          },
-        },
-      },
     },
   },
   plugins: [typography],
