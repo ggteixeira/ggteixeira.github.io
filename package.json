@@ -37,6 +37,9 @@
     ],
     "*.{js,mjs,cjs,json,md,css}": [
       "prettier --write"
+    ],
+    "src/**/*.{astro,ts,tsx,css}": [
+      "node scripts/check-colors.mjs"
     ]
   },
   "dependencies": {
@@ -69,6 +72,7 @@
     "eslint-config-prettier": "^10.1.8",
     "eslint-plugin-astro": "^3.2.1",
     "eslint-plugin-solid": "^0.18.1",
+    "eslint-plugin-tailwindcss": "^3.18.2",
     "husky": "^9.1.7",
     "lint-staged": "^17.0.8",
     "prettier": "3.9.6",

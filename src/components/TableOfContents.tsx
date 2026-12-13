@@ -43,7 +43,7 @@ export default function TableOfContents(props: Props) {
   return (
     <Show when={filteredHeadings().length > 0}>
       <nav>
-        <p class="text-xs font-semibold uppercase tracking-widest opacity-40 mb-4">
+        <p class="text-xs font-semibold uppercase tracking-widest text-muted mb-4">
           Contents
         </p>
         <ul class="space-y-1.5">
@@ -58,8 +58,8 @@ export default function TableOfContents(props: Props) {
                   href={`#${heading.slug}`}
                   class={`text-sm leading-snug block py-0.5 transition-all duration-200 ${
                     activeId() === heading.slug
-                      ? "text-black dark:text-white font-medium opacity-100"
-                      : "opacity-40 hover:opacity-65"
+                      ? "text-ink-strong font-medium"
+                      : "text-muted hover:text-ink-strong"
                   }`}
                 >
                   {heading.text}

@@ -3,7 +3,7 @@ import CopyrightDate from "@components/CopyrightDate.astro";
 import { SITE, SOCIALS } from "@consts";
 ---
 
-<footer class="relative bg-white dark:bg-black">
+<footer class="relative bg-paper">
   <div class="animate">
     <section class="py-5">
       <div class="layout">
@@ -11,7 +11,7 @@ import { SITE, SOCIALS } from "@consts";
           <button
             id="back-to-top"
             aria-label="Back to top of page"
-            class="group flex w-fit p-1.5 gap-1.5 text-sm items-center border rounded hover:bg-black/5 hover:dark:bg-white/10 border-black/15 dark:border-white/20 transition-colors duration-300 ease-in-out"
+            class="group flex w-fit p-1.5 gap-1.5 text-sm items-center border rounded hover:bg-surface transition-colors duration-300 ease-in-out"
           >
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -22,7 +22,7 @@ import { SITE, SOCIALS } from "@consts";
               stroke-width="2.5"
               stroke-linecap="round"
               stroke-linejoin="round"
-              class="stroke-current group-hover:stroke-black group-hover:dark:stroke-white rotate-90"
+              class="stroke-current group-hover:stroke-ink-strong rotate-90"
             >
               <line
                 x1="19"
@@ -37,7 +37,7 @@ import { SITE, SOCIALS } from "@consts";
               ></polyline>
             </svg>
             <div
-              class="w-full group-hover:text-black group-hover:dark:text-white transition-colors duration-300 ease-in-out"
+              class="w-full group-hover:text-ink-strong transition-colors duration-300 ease-in-out"
             >
               Back to top
             </div>
@@ -47,7 +47,7 @@ import { SITE, SOCIALS } from "@consts";
     </section>
 
     <section
-      class="py-5 overflow-hidden whitespace-nowrap border-t border-black/10 dark:border-white/25"
+      class="py-5 overflow-hidden whitespace-nowrap border-t border-subtle"
     >
       <div class="layout">
         <div class="wide h-full grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -56,7 +56,7 @@ import { SITE, SOCIALS } from "@consts";
           >
             <a
               href="/legal/privacy"
-              class="text-sm hover:text-black dark:hover:text-white transition-colors duration-300 ease-in-out"
+              class="text-sm hover:text-ink-strong transition-colors duration-300 ease-in-out"
             >
               Privacy
             </a>
@@ -76,9 +76,9 @@ import { SITE, SOCIALS } from "@consts";
                     href={SOCIAL.HREF}
                     target="_blank"
                     aria-label={`${SITE.TITLE} on ${SOCIAL.NAME}`}
-                    class="group size-8 rounded-full p-2 items-center justify-center hover:bg-black/5 dark:hover:bg-white/20  blend"
+                    class="group size-8 rounded-full p-2 items-center justify-center hover:bg-surface  blend"
                   >
-                    <svg class="size-full fill-current group-hover:fill-black group-hover:dark:fill-white blend">
+                    <svg class="size-full fill-current group-hover:fill-ink-strong blend">
                       <use href={`/social.svg#${SOCIAL.ICON}`} />
                     </svg>
                   </a>

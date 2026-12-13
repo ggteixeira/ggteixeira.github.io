@@ -5,6 +5,37 @@
 :root {
   --copy-btn-margin: 10px;
   --scroll-margin-top: 6rem;
+
+  /* Solarized Light, text one step darker than official */
+  --paper: 253 246 227; /* base3  #fdf6e3 */
+  --surface: 238 232 213; /* base2  #eee8d5 */
+  --surface-strong: 228 221 200; /* base2, one step darker (hover) */
+  --line: 147 161 161; /* base1  #93a1a1 */
+  --border-subtle: 221 220 207;
+  --border: 211 212 201;
+  --border-strong: 189 195 187;
+  --ink: 60 85 94; /* between base01 and base02 #3c555e, 7.3:1 */
+  --ink-strong: 7 54 66; /* base02 #073642, 12:1 */
+  --muted: 88 110 117; /* base01 #586e75, 5.0:1 */
+  --link: 27 106 165; /* #1b6aa5, 5.3:1 */
+  --accent: 108 113 196; /* violet #6c71c4 */
+}
+
+html.dark {
+  /* Original black dark mode; white swapped for Solarized cream (base3 #fdf6e3)
+     at the same opacities the old white/NN classes used */
+  --paper: 0 0 0; /* black */
+  --surface: 30 30 27; /* cream at ~12% */
+  --surface-strong: 38 37 34; /* cream at 15% */
+  --line: 63 62 57; /* cream at 25% */
+  --border-subtle: 25 25 23; /* cream at 10% */
+  --border: 38 37 34; /* cream at 15% */
+  --border-strong: 63 62 57; /* cream at 25% */
+  --ink: 190 185 170; /* cream at 75% */
+  --ink-strong: 253 246 227; /* cream */
+  --muted: 127 123 114; /* cream at 50% */
+  --link: 253 246 227; /* cream, underlined by prose */
+  --accent: 253 246 227;
 }
 
 @layer components {
@@ -60,8 +91,8 @@ html.dark {
 html,
 body {
   @apply h-full w-full antialiased;
-  @apply bg-white dark:bg-black;
-  @apply text-black/75 dark:text-white/75;
+  @apply bg-paper;
+  @apply text-ink;
 }
 
 body {
@@ -69,7 +100,7 @@ body {
 }
 
 main {
-  @apply flex flex-col flex-1 bg-white dark:bg-black;
+  @apply flex flex-col flex-1 bg-paper;
 }
 
 header {
@@ -82,8 +113,8 @@ header:not(.scrolled) {
 }
 
 header.scrolled {
-  @apply bg-white/75 dark:bg-black/50;
-  @apply border-black/10 dark:border-white/25;
+  @apply bg-paper/75;
+  @apply border-subtle;
   @apply backdrop-blur-sm saturate-200;
 }
 
@@ -92,7 +123,7 @@ header.header-hidden {
 }
 
 article {
-  @apply prose dark:prose-invert max-w-full pb-12;
+  @apply prose max-w-full pb-12;
 }
 
 article :is(h1, h2, h3, h4) {
@@ -100,7 +131,7 @@ article :is(h1, h2, h3, h4) {
 }
 
 .page-heading {
-  @apply font-semibold text-black dark:text-white;
+  @apply font-semibold text-ink-strong;
 }
 
 .blend {
@@ -138,50 +169,6 @@ article img {
   margin: 0 auto;
 }
 
-/**
- * TWINKLE STARS
- */
-
-#twinkle-star.template {
-  @apply absolute -left-full; /* hide offscreen */
-}
-
-#twinkle-star.twinkle {
-  @apply animate-twinkle; /* defined in tailwind.config */
-}
-
-/**
- * Meteors
- */
-
-#meteors .shower {
-  @apply absolute inset-0 top-0;
-  @apply left-1/2 -translate-x-1/2;
-  @apply w-screen aspect-square;
-}
-
-#meteors .meteor {
-  @apply animate-meteor; /* defined in tailwind.config */
-  @apply absolute top-1/2 left-1/2 w-px h-[75vh];
-  @apply bg-gradient-to-b from-white to-transparent;
-}
-
-#meteors .shower.ur {
-  @apply rotate-45;
-}
-
-#meteors .shower.dr {
-  @apply rotate-135;
-}
-
-#meteors .shower.dl {
-  @apply rotate-225;
-}
-
-#meteors .shower.ul {
-  @apply rotate-315;
-}
-
 .copy-cnt {
   @apply absolute w-full;
   top: var(--copy-btn-margin);
@@ -193,5 +180,5 @@ article img {
 }
 
 .copy-svg {
-  @apply w-full aspect-square text-white opacity-70 hover:opacity-90;
+  @apply w-full aspect-square text-code-fg opacity-70 hover:opacity-90;
 }

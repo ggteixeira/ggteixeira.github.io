@@ -6,9 +6,9 @@ const subpath = pathname.match(/[^/]+/g);
 
 const iconButtonClass = cn(
   "size-9 rounded-full p-2 items-center justify-center",
-  "bg-transparent hover:bg-black/5 dark:hover:bg-white/20",
-  "stroke-current hover:stroke-black hover:dark:stroke-white",
-  "border border-black/10 dark:border-white/25",
+  "bg-transparent hover:bg-surface",
+  "stroke-current hover:stroke-ink-strong",
+  "border border-subtle",
   "transition-colors duration-300 ease-in-out",
 );
 
@@ -24,7 +24,7 @@ const isSearchActive =
       >
         <a
           href="/"
-          class="flex gap-1 text-current hover:text-black dark:hover:text-white transition-colors duration-300 ease-in-out"
+          class="flex gap-1 text-current hover:text-ink-strong transition-colors duration-300 ease-in-out"
         >
           <div>
             {SITE.TITLE}
@@ -45,8 +45,8 @@ const isSearchActive =
                     "flex items-center justify-center",
                     "transition-colors duration-300 ease-in-out",
                     isActive
-                      ? "bg-black dark:bg-white text-white dark:text-black"
-                      : "hover:bg-black/5 dark:hover:bg-white/20 hover:text-black dark:hover:text-white",
+                      ? "bg-ink-strong text-paper"
+                      : "hover:bg-surface hover:text-ink-strong",
                   )}
                 >
                   {LINK.TEXT}
@@ -64,8 +64,7 @@ const isSearchActive =
           class={cn(
             "hidden md:flex",
             iconButtonClass,
-            isSearchActive &&
-              "pointer-events-none bg-black dark:bg-white text-white dark:text-black",
+            isSearchActive && "pointer-events-none bg-ink-strong text-paper",
           )}
         >
           <svg class="size-full">
