@@ -1,31 +1,14 @@
 ---
 import PageLayout from "@layouts/PageLayout.astro";
 import { SITE } from "@consts";
-import TwinklingStars from "@components/TwinklingStars.astro";
-import MeteorShower from "@components/MeteorShower.astro";
 ---
 
 <PageLayout title="Home" description={SITE.DESCRIPTION} fullHeight={true}>
-  <!-- Light Mode: Particles -->
-  <div class="absolute inset-0 block dark:hidden">
+  <!-- Both themes: floating particles (colour via currentColor) -->
+  <div class="absolute inset-0 text-line dark:text-ink-strong/50">
     <div id="particles1" class="fixed inset-0"></div>
     <div id="particles2" class="fixed inset-0"></div>
     <div id="particles3" class="fixed inset-0"></div>
-  </div>
-
-  <!-- Dark Theme: Stars -->
-  <div class="absolute inset-0 bg-black hidden dark:block">
-    <div id="stars1" class="fixed inset-0"></div>
-    <div id="stars2" class="fixed inset-0"></div>
-    <div id="stars3" class="fixed inset-0"></div>
-  </div>
-
-  <!-- Dark Theme: Twinkling Stars / Metors -->
-  <div id="galaxy" class="fixed inset-0">
-    <div class="hidden dark:block">
-      <TwinklingStars />
-      <MeteorShower />
-    </div>
   </div>
 
   <script is:inline src="/js/bg.js"></script>
