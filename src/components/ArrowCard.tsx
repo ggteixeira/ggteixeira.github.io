@@ -24,7 +24,7 @@ const ArrowIcon = () => {
       stroke-width="2.5"
       stroke-linecap="round"
       stroke-linejoin="round"
-      class="stroke-current group-hover:stroke-black group-hover:dark:stroke-white"
+      class="stroke-current group-hover:stroke-ink-strong"
     >
       <line
         x1="5"
@@ -69,12 +69,12 @@ export default function ArrowCard(props: Props) {
   return (
     <a
       href={`/${props.entry.collection}/${props.entry.id}`}
-      class="group p-4 gap-3 flex items-center border rounded-lg hover:bg-black/5 hover:dark:bg-white/10 border-black/15 dark:border-white/20 transition-colors duration-300 ease-in-out h-full"
+      class="group p-4 gap-3 flex items-center border rounded-lg hover:bg-surface border-line/40 transition-colors duration-300 ease-in-out h-full"
     >
-      <div class="w-full group-hover:text-black group-hover:dark:text-white blend">
+      <div class="w-full group-hover:text-ink-strong blend">
         <div class="flex flex-wrap items-center gap-2">
           {props.pill && (
-            <div class="text-sm capitalize px-2 py-0.5 rounded-full border border-black/15 dark:border-white/25">
+            <div class="text-sm capitalize px-2 py-0.5 rounded-full border border-line/40">
               {props.entry.collection === "garden"
                 ? "post"
                 : props.entry.collection === "notes"
@@ -116,7 +116,7 @@ export default function ArrowCard(props: Props) {
         </div>
 
         <div
-          class={`font-semibold ${!props.minimal ? "mt-3" : "mt-0"} text-black dark:text-white`}
+          class={`font-semibold ${!props.minimal ? "mt-3" : "mt-0"} text-ink-strong`}
         >
           {props.entry.data.title ?? formatDate(props.entry.data.date)}
         </div>
@@ -127,7 +127,7 @@ export default function ArrowCard(props: Props) {
           <ul class="flex flex-wrap mt-2 gap-1">
             <For each={props.entry.data.tags}>
               {(tag: string) => (
-                <li class="text-xs uppercase py-0.5 px-1 rounded bg-black/5 dark:bg-white/20 text-black/75 dark:text-white/75">
+                <li class="text-xs uppercase py-0.5 px-1 rounded bg-surface text-ink-strong">
                   {tag}
                 </li>
               )}

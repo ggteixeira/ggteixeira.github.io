@@ -16,8 +16,8 @@ const VIEW_STORAGE_KEY = "posts-view";
 
 const toggleButtonClass = cn(
   "size-8 rounded-full p-1.5 flex items-center justify-center",
-  "stroke-current hover:stroke-black hover:dark:stroke-white",
-  "border border-black/10 dark:border-white/25",
+  "stroke-current hover:stroke-ink-strong",
+  "border border-line/30",
   "transition-colors duration-300 ease-in-out",
 );
 
@@ -40,10 +40,7 @@ export default function Notes(props: Props) {
             aria-label="Grid view"
             aria-pressed={view() === "grid"}
             onClick={() => setView("grid")}
-            class={cn(
-              toggleButtonClass,
-              view() === "grid" && "bg-black/5 dark:bg-white/20",
-            )}
+            class={cn(toggleButtonClass, view() === "grid" && "bg-surface")}
           >
             <svg
               viewBox="0 0 24 24"
@@ -62,10 +59,7 @@ export default function Notes(props: Props) {
             aria-label="List view"
             aria-pressed={view() === "list"}
             onClick={() => setView("list")}
-            class={cn(
-              toggleButtonClass,
-              view() === "list" && "bg-black/5 dark:bg-white/20",
-            )}
+            class={cn(toggleButtonClass, view() === "list" && "bg-surface")}
           >
             <svg
               viewBox="0 0 24 24"
@@ -100,9 +94,7 @@ export default function Notes(props: Props) {
           )}
         </For>
         <Show when={props.data.length === 0}>
-          <li class="text-sm text-black/50 dark:text-white/50">
-            {props.noResultsLabel}
-          </li>
+          <li class="text-sm text-muted">{props.noResultsLabel}</li>
         </Show>
       </ul>
     </div>

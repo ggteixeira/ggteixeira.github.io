@@ -45,8 +45,8 @@ export default function GitHubStatus() {
         fallback={
           <>
             <span class="relative flex h-3 w-3">
-              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-gray-300" />
-              <span class="relative inline-flex rounded-full h-3 w-3 bg-gray-400" />
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-line/50" />
+              <span class="relative inline-flex rounded-full h-3 w-3 bg-line" />
             </span>
             Checking status…
           </>

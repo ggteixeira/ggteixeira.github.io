@@ -58,7 +58,7 @@ export default function TableOfContents(props: Props) {
                   href={`#${heading.slug}`}
                   class={`text-sm leading-snug block py-0.5 transition-all duration-200 ${
                     activeId() === heading.slug
-                      ? "text-black dark:text-white font-medium opacity-100"
+                      ? "text-ink-strong font-medium opacity-100"
                       : "opacity-40 hover:opacity-65"
                   }`}
                 >

@@ -37,7 +37,7 @@ export default function Garden(props: Props) {
       {(props.tags.length > 0 || props.sectionTags.length > 0) && (
         <div class="col-span-3 sm:col-span-1">
           <div class="sticky top-24">
-            <div class="text-sm font-semibold uppercase mb-2 text-black dark:text-white">
+            <div class="text-sm font-semibold uppercase mb-2 text-ink-strong">
               Filter
             </div>
             <ul class="flex flex-wrap sm:flex-col gap-1.5 mb-8">
@@ -50,17 +50,17 @@ export default function Garden(props: Props) {
                         "w-full px-2 py-1 rounded",
                         "whitespace-nowrap overflow-hidden overflow-ellipsis",
                         "flex gap-2 items-center",
-                        "bg-black/5 dark:bg-white/10",
-                        "hover:bg-black/10 hover:dark:bg-white/15",
+                        "bg-surface",
+                        "hover:bg-surface",
                         "transition-colors duration-300 ease-in-out",
-                        filter().has(tag) && "text-black dark:text-white",
+                        filter().has(tag) && "text-ink-strong",
                       )}
                     >
                       <svg
                         class={cn(
-                          "size-5 fill-black/50 dark:fill-white/50",
+                          "size-5 fill-muted",
                           "transition-colors duration-300 ease-in-out",
-                          filter().has(tag) && "fill-black dark:fill-white",
+                          filter().has(tag) && "fill-ink-strong",
                         )}
                       >
                         <use
@@ -80,7 +80,7 @@ export default function Garden(props: Props) {
             </ul>
 
             <Show when={props.sectionTags.length > 0}>
-              <div class="text-sm font-semibold uppercase mb-2 text-black dark:text-white">
+              <div class="text-sm font-semibold uppercase mb-2 text-ink-strong">
                 Digital Garden Tags
               </div>
               <ul class="flex flex-wrap sm:flex-col gap-1.5">
@@ -93,17 +93,17 @@ export default function Garden(props: Props) {
                           "w-full px-2 py-1 rounded",
                           "whitespace-nowrap overflow-hidden overflow-ellipsis",
                           "flex gap-2 items-center",
-                          "bg-black/5 dark:bg-white/10",
-                          "hover:bg-black/10 hover:dark:bg-white/15",
+                          "bg-surface",
+                          "hover:bg-surface",
                           "transition-colors duration-300 ease-in-out",
-                          filter().has(tag) && "text-black dark:text-white",
+                          filter().has(tag) && "text-ink-strong",
                         )}
                       >
                         <svg
                           class={cn(
-                            "size-5 fill-black/50 dark:fill-white/50",
+                            "size-5 fill-muted",
                             "transition-colors duration-300 ease-in-out",
-                            filter().has(tag) && "fill-black dark:fill-white",
+                            filter().has(tag) && "fill-ink-strong",
                           )}
                         >
                           <use
@@ -139,9 +139,7 @@ export default function Garden(props: Props) {
               )}
             </For>
             <Show when={posts().length === 0}>
-              <li class="text-sm text-black/50 dark:text-white/50">
-                {props.noResultsLabel}
-              </li>
+              <li class="text-sm text-muted">{props.noResultsLabel}</li>
             </Show>
           </ul>
         </div>

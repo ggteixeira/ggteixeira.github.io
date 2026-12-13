@@ -7,7 +7,7 @@ const subpath = pathname.match(/[^/]+/g);
 
 <div
   id="drawer"
-  class="fixed inset-0 h-0 z-40 overflow-hidden flex flex-col items-center justify-center md:hidden bg-neutral-100 dark:bg-neutral-900 transition-[height] duration-300 ease-in-out"
+  class="fixed inset-0 h-0 z-40 overflow-hidden flex flex-col items-center justify-center md:hidden bg-surface transition-[height] duration-300 ease-in-out"
 >
   <nav class="flex flex-col items-center space-y-2">
     {
@@ -18,12 +18,10 @@ const subpath = pathname.match(/[^/]+/g);
             href={LINK.HREF}
             class={cn(
               "flex items-center justify-center px-3 py-1 rounded-full",
-              "text-current hover:text-black dark:hover:text-white",
-              "hover:bg-black/5 dark:hover:bg-white/20",
+              "text-current hover:text-ink-strong",
+              "hover:bg-surface",
               "transition-colors duration-300 ease-in-out",
-              isActive
-                ? "pointer-events-none bg-black dark:bg-white text-white dark:text-black"
-                : "",
+              isActive ? "pointer-events-none bg-ink-strong text-paper" : "",
             )}
           >
             {LINK.TEXT}
@@ -38,9 +36,9 @@ const subpath = pathname.match(/[^/]+/g);
       href="/search"
       aria-label={`Search garden posts and projects on ${SITE.TITLE}`}
       class={cn(
-        "size-9 rounded-full p-2 items-center justify-center bg-transparent hover:bg-black/5 dark:hover:bg-white/20 stroke-current hover:stroke-black hover:dark:stroke-white border border-black/10 dark:border-white/25 transition-colors duration-300 ease-in-out",
+        "size-9 rounded-full p-2 items-center justify-center bg-transparent hover:bg-surface stroke-current hover:stroke-ink-strong border border-line/30 transition-colors duration-300 ease-in-out",
         pathname === "/search" || "/" + subpath?.[0] === "search"
-          ? "pointer-events-none bg-black dark:bg-white text-white dark:text-black"
+          ? "pointer-events-none bg-ink-strong text-paper"
           : "",
       )}
     >
@@ -53,7 +51,7 @@ const subpath = pathname.match(/[^/]+/g);
       href="/rss.xml"
       target="_blank"
       aria-label={`Rss feed for ${SITE.TITLE}`}
-      class="size-9 rounded-full p-2 items-center justify-center bg-transparent hover:bg-black/5 dark:hover:bg-white/20 stroke-current hover:stroke-black hover:dark:stroke-white border border-black/10 dark:border-white/25 transition-colors duration-300 ease-in-out"
+      class="size-9 rounded-full p-2 items-center justify-center bg-transparent hover:bg-surface stroke-current hover:stroke-ink-strong border border-line/30 transition-colors duration-300 ease-in-out"
     >
       <svg class="size-full">
         <use href="/ui.svg#rss"></use>
@@ -63,7 +61,7 @@ const subpath = pathname.match(/[^/]+/g);
     <button
       id="drawer-theme-button"
       aria-label={`Toggle light and dark theme`}
-      class="size-9 rounded-full p-2 items-center justify-center bg-transparent hover:bg-black/5 dark:hover:bg-white/20 stroke-current hover:stroke-black hover:dark:stroke-white border border-black/10 dark:border-white/25 transition-colors duration-300 ease-in-out"
+      class="size-9 rounded-full p-2 items-center justify-center bg-transparent hover:bg-surface stroke-current hover:stroke-ink-strong border border-line/30 transition-colors duration-300 ease-in-out"
     >
       <svg class="block dark:hidden size-full">
         <use href="/ui.svg#sun"></use>
